@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EZ.dev | Market your business smart with websites and web apps</title>
+  <meta name="claude:search" content="A minimalist black-on-white single-page portfolio website for EZ.dev, a fullstack developer offering websites, prototypes, wireframes and web apps. Visitors scroll through a giant wordmark hero, a scrolling ticker, a wireframe-to-app animation, wireframe-style project cards, services, process and a contact form. Resembles a design studio portfolio drawn as a live wireframe.">
+  <meta name="description" content="EZ.dev helps businesses market themselves smart: fast, search-optimised websites, clickable prototypes, wireframes and fullstack web apps built by developer Ezinwa.">
+  <meta name="keywords" content="fullstack developer, business website, SEO website design, freelance web developer, prototypes, wireframes, web app development, UI/UX prototyping">
+  <meta name="author" content="Ezinwa">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="format-detection" content="telephone=no">
+  <!-- Replace https://ezdev.example.com everywhere with your real domain before launch -->
+  <link rel="canonical" href="https://ezdev.example.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EZ.dev">
+  <meta property="og:url" content="https://ezdev.example.com/">
+  <meta property="og:title" content="EZ.dev | Market your business smart">
+  <meta property="og:description" content="Fast, search-optimised websites, prototypes, wireframes and web apps that help businesses get found and win customers.">
+  <meta property="og:image" content="https://ezdev.example.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EZ.dev: Market your Business smart">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EZ.dev | Market your business smart">
+  <meta name="twitter:description" content="Websites, prototypes, wireframes and web apps that help businesses get found and win customers.">
+  <meta name="twitter:image" content="https://ezdev.example.com/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://ezdev.example.com/#person",
+        "name": "Ezinwa",
+        "alternateName": "EZ.dev",
+        "jobTitle": "Fullstack developer",
+        "url": "https://ezdev.example.com/",
+        "sameAs": ["https://github.com/EZ-OBI"],
+        "knowsAbout": ["Web development", "Search engine optimisation", "Prototyping", "Wireframing", "JavaScript", "UX design"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ezdev.example.com/#website",
+        "url": "https://ezdev.example.com/",
+        "name": "EZ.dev",
+        "description": "Websites, prototypes, wireframes and web apps that help businesses market themselves smart.",
+        "publisher": { "@id": "https://ezdev.example.com/#person" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://ezdev.example.com/#service",
+        "name": "EZ.dev",
+        "slogan": "Market your Business smart",
+        "url": "https://ezdev.example.com/",
+        "image": "https://ezdev.example.com/og-image.png",
+        "founder": { "@id": "https://ezdev.example.com/#person" },
+        "areaServed": "Worldwide",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO-optimised business websites" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prototypes and wireframes" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fullstack web apps" } }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="crosshair" aria-hidden="true"><span></span></div>
+
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="EZ.dev, back to top">EZ<span>.dev</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact" class="btn btn-small" data-magnetic>Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-title" data-scrollout>
+      <canvas class="bp-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <div class="hero-top">
+          <span>Ezinwa · Fullstack developer</span>
+          <span class="anno">Wireframe v1 · content in progress</span>
+        </div>
+        <h1 id="hero-title">
+          <span class="wordmark" aria-label="EZ.dev"><span class="ch" style="--i:0" aria-hidden="true">E</span><span class="ch" style="--i:1" aria-hidden="true">Z</span><span class="ch" style="--i:2" aria-hidden="true">.</span><span class="ch" style="--i:3" aria-hidden="true">d</span><span class="ch" style="--i:4" aria-hidden="true">e</span><span class="ch" style="--i:5" aria-hidden="true">v</span></span>
+          <span class="measure" aria-hidden="true"><i></i><b>Display · 100% width</b><i></i></span>
+          <span class="tagline"><span class="mask"><span style="--i:0">Market</span></span> <span class="mask"><span style="--i:1">your</span></span> <span class="mask"><span style="--i:2">Business</span></span> <span class="mask"><span style="--i:3">smart</span></span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="lede">Websites, <span class="cycler"><span class="sr-only">prototypes, wireframes</span><span class="cycler-word" aria-hidden="true">prototypes</span></span> and fullstack web apps that help businesses get found and win customers.</p>
+          <div class="hero-cta">
+            <a href="#work" class="btn" data-magnetic>See the work</a>
+            <a href="#contact" class="btn btn-line" data-magnetic>Start a project</a>
+          </div>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true">Scroll</span>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" data-ticker>
+        <span>Market your business smart<i>✦</i></span><span>Websites<i>✦</i></span><span>Prototypes<i>✦</i></span><span>Wireframes<i>✦</i></span><span>Web apps<i>✦</i></span><span>SEO<i>✦</i></span>
+      </div>
+    </div>
+
+    <section class="band" aria-label="About EZ.dev">
+      <div class="wrap">
+        <p class="statement" data-progress data-words>Your business deserves a website that works as hard as you do. I design and build fast, search-friendly sites, prototypes and web apps that turn visitors into customers.</p>
+      </div>
+    </section>
+
+    <section class="band showcase" aria-labelledby="show-title">
+      <div class="wrap show-in">
+        <div data-reveal>
+          <h2 id="show-title">From sketch to shipped</h2>
+          <p class="lede">Every project moves through the same visible stages: a wireframe you can comment on, a prototype you can click, and a launch you can measure. This animation is drawn in code, like everything on this site.</p>
+        </div>
+        <figure class="wf" data-reveal aria-label="Animation: a wireframe turning into a finished, working web app">
+          <svg viewBox="0 0 520 380" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ececec"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
+              <filter id="soft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".16"/></filter>
+            </defs>
+            <g class="wf-wire" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect pathLength="1" x="10" y="10" width="500" height="360" rx="14"/>
+              <path pathLength="1" d="M10 42H510"/>
+              <rect pathLength="1" x="90" y="18" width="200" height="16" rx="8"/>
+              <rect pathLength="1" x="30" y="58" width="60" height="12" rx="3"/>
+              <path pathLength="1" d="M330 64h34M380 64h34M430 64h34"/>
+              <rect pathLength="1" x="30" y="96" width="220" height="18" rx="3"/>
+              <rect pathLength="1" x="30" y="122" width="180" height="18" rx="3"/>
+              <path pathLength="1" d="M30 157h200M30 169h170"/>
+              <rect pathLength="1" x="30" y="186" width="96" height="28" rx="14"/>
+              <rect pathLength="1" x="290" y="92" width="200" height="130" rx="8"/>
+              <path pathLength="1" d="M290 92L490 222M490 92L290 222"/>
+              <rect pathLength="1" x="30" y="244" width="140" height="106" rx="8"/>
+              <rect pathLength="1" x="190" y="244" width="140" height="106" rx="8"/>
+              <rect pathLength="1" x="350" y="244" width="140" height="106" rx="8"/>
+            </g>
+            <g class="wf-ui">
+              <rect x="10" y="10" width="500" height="360" rx="14" fill="#fff" filter="url(#soft)"/>
+              <path d="M10 24a14 14 0 0 1 14-14h472a14 14 0 0 1 14 14v18H10z" fill="#f1f1f1"/>
+              <circle cx="30" cy="26" r="5" fill="#0a0a0a"/><circle cx="46" cy="26" r="5" fill="#9a9a9a"/><circle cx="62" cy="26" r="5" fill="#d0d0d0"/>
+              <rect x="90" y="18" width="200" height="16" rx="8" fill="#fff"/>
+              <rect x="30" y="58" width="22" height="12" rx="3" fill="#0a0a0a"/><rect x="56" y="60" width="34" height="8" rx="2" fill="#0a0a0a"/>
+              <path d="M330 64h34M380 64h34M430 64h34" stroke="#a3a3a3" stroke-width="4" stroke-linecap="round"/>
+              <rect x="30" y="96" width="220" height="18" rx="3" fill="#0a0a0a"/>
+              <rect x="30" y="122" width="150" height="18" rx="3" fill="#0a0a0a"/><rect x="184" y="122" width="26" height="18" rx="3" fill="#a3a3a3"/>
+              <path d="M30 157h200M30 169h170" stroke="#cfcfcf" stroke-width="5" stroke-linecap="round"/>
+              <g class="wf-btn"><rect x="30" y="186" width="96" height="28" rx="14" fill="#0a0a0a"/><path d="M52 200h44" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+              <rect x="290" y="92" width="200" height="130" rx="8" fill="url(#sky)"/>
+              <circle cx="450" cy="124" r="14" fill="#fff"/>
+              <path d="M290 222l60-70 40 42 30-26 70 54z" fill="#0a0a0a"/>
+              <rect x="30" y="244" width="140" height="106" rx="8" fill="#f4f4f4"/>
+              <rect x="190" y="244" width="140" height="106" rx="8" fill="#f4f4f4"/>
+              <rect x="350" y="244" width="140" height="106" rx="8" fill="#0a0a0a"/>
+              <path d="M44 262h50M204 262h50" stroke="#a3a3a3" stroke-width="4" stroke-linecap="round"/>
+              <rect class="wf-bar" x="46" y="298" width="14" height="38" rx="3" fill="#0a0a0a"/>
+              <rect class="wf-bar" x="69" y="274" width="14" height="62" rx="3" fill="#0a0a0a" style="animation-delay:.08s"/>
+              <rect class="wf-bar" x="92" y="288" width="14" height="48" rx="3" fill="#0a0a0a" style="animation-delay:.16s"/>
+              <rect class="wf-bar" x="115" y="256" width="14" height="80" rx="3" fill="#7a7a7a" style="animation-delay:.24s"/>
+              <rect class="wf-bar" x="138" y="270" width="14" height="66" rx="3" fill="#0a0a0a" style="animation-delay:.32s"/>
+              <path class="wf-line" pathLength="1" d="M206 330 C226 320 236 300 254 306 S286 282 300 286 316 270 318 268" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="420" cy="296" r="30" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="7"/>
+              <circle class="wf-ring" cx="420" cy="296" r="30" fill="none" stroke="#fff" stroke-width="7" pathLength="1" stroke-linecap="round" transform="rotate(-90 420 296)"/>
+              <path d="M408 296h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <rect class="wf-scan" x="8" y="6" width="3" height="368" rx="1.5" fill="#0a0a0a"/>
+            <g class="wf-cursor">
+              <circle class="wf-click" cx="0" cy="0" r="16" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+              <path d="M0 0l0 20 5-5 4 9 4-2-4-9h7z" fill="#0a0a0a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+            </g>
+            <g class="wf-toast">
+              <rect x="330" y="330" width="150" height="34" rx="17" fill="#0a0a0a"/>
+              <circle cx="350" cy="347" r="7" fill="#fff"/>
+              <path d="M347 347l2.5 2.5 4.5-5" stroke="#0a0a0a" stroke-width="2" fill="none"/>
+              <text x="364" y="352" fill="#fff" font-size="14" font-family="Inter, sans-serif" font-weight="600">Deployed</text>
+            </g>
+          </svg>
+          <figcaption class="wf-steps" aria-hidden="true"><span class="s1">Wireframe</span><span class="s2">Prototype</span><span class="s3">Shipped</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="work" class="band" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="work-title">Selected work</h2>
+          <p>Prototypes, wireframes and client builds. Case studies are being written up, so each slot is shown as a wireframe for now.</p>
+        </div>
+
+        <div class="filters" role="toolbar" aria-label="Filter work">
+          <button type="button" data-filter="all" aria-pressed="true">All <span class="count">6</span></button>
+          <button type="button" data-filter="prototype" aria-pressed="false">Prototypes <span class="count">2</span></button>
+          <button type="button" data-filter="wireframe" aria-pressed="false">Wireframes <span class="count">2</span></button>
+          <button type="button" data-filter="client" aria-pressed="false">Client projects <span class="count">2</span></button>
+        </div>
+
+        <!-- Work slots. To add a real project: replace the .slot-art SVG with an <img src alt>,
+             fill in the title and description, and remove class "is-wire" from the <article>. -->
+        <ul class="grid">
+          <li data-kind="prototype"><article class="card is-wire" data-reveal>
+            <div class="slot-art" data-tilt><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg><span class="slot-label">Image 400 × 260</span><span class="slot-hover">Case study coming soon</span></div>
+            <p class="card-meta">Prototype · Slot 01</p>
+            <h3>Project name</h3>
+            <p class="sketch" aria-label="Description to come"><i style="--w:92%"></i><i style="--w:70%"></i></p>
+          </article></li>
+          <li data-kind="wireframe"><article class="card is-wire" data-reveal style="--d:90ms">
+            <div class="slot-art" data-tilt><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg><span class="slot-label">Image 400 × 260</span><span class="slot-hover">Case study coming soon</span></div>
+            <p class="card-meta">Wireframe · Slot 02</p>
+            <h3>Project name</h3>
+            <p class="sketch" aria-label="Description to come"><i style="--w:86%"></i><i style="--w:60%"></i></p>
+          </article></li>
+          <li data-kind="client"><article class="card is-wire" data-reveal style="--d:180ms">
+            <div class="slot-art" data-tilt><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg><span class="slot-label">Image 400 × 260</span><span class="slot-hover">Case study coming soon</span></div>
+            <p class="card-meta">Client project · Slot 03</p>
+            <h3>Project name</h3>
+            <p class="sketch" aria-label="Description to come"><i style="--w:95%"></i><i style="--w:55%"></i></p>
+          </article></li>
+          <li data-kind="prototype"><article class="card is-wire" data-reveal>
+            <div class="slot-art" data-tilt><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg><span class="slot-label">Image 400 × 260</span><span class="slot-hover">Case study coming soon</span></div>
+            <p class="card-meta">Prototype · Slot 04</p>
+            <h3>Project name</h3>
+            <p class="sketch" aria-label="Description to come"><i style="--w:80%"></i><i style="--w:66%"></i></p>
+          </article></li>
+          <li data-kind="wireframe"><article class="card is-wire" data-reveal style="--d:90ms">
+            <div class="slot-art" data-tilt><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg><span class="slot-label">Image 400 × 260</span><span class="slot-hover">Case study coming soon</span></div>
+            <p class="card-meta">Wireframe · Slot 05</p>
+            <h3>Project name</h3>
+            <p class="sketch" aria-label="Description to come"><i style="--w:90%"></i><i style="--w:48%"></i></p>
+          </article></li>
+          <li data-kind="client"><article class="card is-wire" data-reveal style="--d:180ms">
+            <div class="slot-art" data-tilt><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg><span class="slot-label">Image 400 × 260</span><span class="slot-hover">Case study coming soon</span></div>
+            <p class="card-meta">Client project · Slot 06</p>
+            <h3>Project name</h3>
+            <p class="sketch" aria-label="Description to come"><i style="--w:84%"></i><i style="--w:62%"></i></p>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" class="band band-ink" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="services-title">Services</h2>
+          <p>Start at any stage. Many projects begin as a wireframe and end as a live product.</p>
+        </div>
+        <div class="services">
+          <article class="service" data-reveal>
+            <h3>Websites that get found</h3>
+            <p>Fast, search-optimised business sites with clean structure, structured data and copy aimed at what your customers search for.</p>
+            <ul><li>SEO built in</li><li>Fast, lightweight pages</li><li>Easy to update</li></ul>
+          </article>
+          <article class="service" data-reveal style="--d:90ms">
+            <h3>Prototypes and wireframes</h3>
+            <p>Test an idea before paying for the full build. Wireframes settle the plan; a clickable prototype lets real users try it.</p>
+            <ul><li>User flows</li><li>Clickable demos</li><li>Developer-ready handoff</li></ul>
+          </article>
+          <article class="service" data-reveal style="--d:180ms">
+            <h3>Fullstack web apps</h3>
+            <p>Bookings, dashboards, stores and portals with accounts, databases and payments, built to grow with the business.</p>
+            <ul><li>Frontend and backend</li><li>Databases and APIs</li><li>Auth and payments</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="band" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="process-title">How it works</h2>
+          <p>Four stages, each with something you can see and react to.</p>
+        </div>
+        <ol class="steps" data-progress>
+          <li data-reveal><span class="dot" aria-hidden="true"></span><h3>Discover</h3><p>A short call about your business, your customers and what the site must achieve.</p></li>
+          <li data-reveal style="--d:70ms"><span class="dot" aria-hidden="true"></span><h3>Wireframe</h3><p>Page structure and flows you can comment on before any design or code.</p></li>
+          <li data-reveal style="--d:140ms"><span class="dot" aria-hidden="true"></span><h3>Prototype</h3><p>A clickable version on a live link to test, share and refine.</p></li>
+          <li data-reveal style="--d:210ms"><span class="dot" aria-hidden="true"></span><h3>Launch</h3><p>Production build, deployed, indexed by Google and handed over with notes.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="band contact-band" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div data-reveal>
+          <h2 id="contact-title">Let’s market your business smart.</h2>
+          <p class="lede">Tell me what you’re building. I’ll reply with questions, a rough plan and a quote.</p>
+          <ul class="contact-links">
+            <li><a href="mailto:hello@ezdev.example.com">hello@ezdev.example.com</a></li>
+            <li><a href="https://github.com/EZ-OBI" rel="me noopener" target="_blank">github.com/EZ-OBI</a></li>
+          </ul>
+        </div>
+        <form class="form" data-reveal data-email="hello@ezdev.example.com" novalidate>
+          <label class="full">Your name<input name="name" required autocomplete="name"></label>
+          <label>What do you need?
+            <select name="type"><option>A business website</option><option>A clickable prototype</option><option>Wireframes and UX</option><option>A full web app</option><option>Something else</option></select>
+          </label>
+          <label>Rough budget
+            <select name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000+</option></select>
+          </label>
+          <label class="full">Tell me about the idea<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit" data-magnetic>Send enquiry</button>
+          <p class="form-note" role="status">Opens your email app, addressed to hello@ezdev.example.com.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-big" aria-hidden="true" data-footmark>EZ.dev</p>
+      <div class="foot-row">
+        <p>© <span data-year>2026</span> EZ.dev · Ezinwa</p>
+        <ul>
+          <li><a href="mailto:hello@ezdev.example.com">hello@ezdev.example.com</a></li>
+          <li><a href="https://github.com/EZ-OBI" rel="me noopener" target="_blank">GitHub</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

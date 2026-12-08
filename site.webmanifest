@@ -1,0 +1,9 @@
+{
+  "name": "EZ.dev | Market your business smart",
+  "short_name": "EZ.dev",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
