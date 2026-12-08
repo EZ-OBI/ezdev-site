@@ -1,7 +1,7 @@
 /*
  VOICE   minimal, confident, black on white, a studio that ships.
  IDEA    a blueprint that becomes a product: wireframe lines turning into working UI.
- PICTURE giant EZ.dev wordmark over a live dot grid; wireframe-to-app animation below.
+ PICTURE giant "Market your Business smart / Build your Webapp" headline over a live dot grid; wireframe-to-app animation below.
  COLOUR  white ground, black ink, greys only. Inverted black bands for rhythm.
  TYPE    Archivo expanded 800 for display, Inter for text. LAYOUT one column, full-bleed bands.
 */
@@ -62,11 +62,10 @@ p { margin: 0; }
 .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: var(--mute); border-top: 1.5px solid var(--ink); padding-top: 14px; }
 .hero-top a { text-decoration: none; }
 .hero h1 { display: flex; flex-direction: column; gap: clamp(8px, 1.4vw, 20px); transform: translateY(calc(var(--o) * -18%)); opacity: calc(1 - var(--o) * 1.1); }
-.wordmark { display: flex; font-size: clamp(64px, 19.2vw, 292px); font-weight: 800; font-stretch: 125%; line-height: .8; letter-spacing: -0.055em; overflow: hidden; padding-bottom: .04em; margin-left: -0.04em; }
-.wordmark .ch { display: inline-block; animation: rise 1.1s var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + 100ms); transform: translateY(calc(var(--o) * var(--i) * -6%)); }
-.tagline { display: flex; flex-wrap: wrap; gap: 0 .28em; font-size: clamp(28px, 5.4vw, 80px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: .95; }
+.tagline { display: flex; flex-wrap: wrap; gap: 0 .28em; font-size: clamp(40px, 6.2vw, 120px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: .95; }
 .mask { overflow: hidden; display: inline-block; padding-bottom: .06em; }
-.mask > span { display: inline-block; animation: rise 1s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 550ms); }
+.tagline-2 { color: var(--mute); }
+.mask > span { display: inline-block; animation: rise 1s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 150ms); }
 @keyframes rise { from { transform: translateY(105%); } }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; animation: fade 1s 1s both; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -154,6 +153,12 @@ p { margin: 0; }
 .js .card.in .sketch i { transform: scaleX(1); }
 .js .card.in .sketch i + i { transition-delay: calc(var(--d, 0ms) + 1050ms); }
 .grid li[hidden] { display: none; }
+/* Real project: screenshot in place of the wireframe X */
+.slot-shot { display: block; border: 1.5px solid var(--ink); text-decoration: none; }
+.slot-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.card h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .4s var(--ease); }
+.card h3 a:hover, .card h3 a:focus-visible { background-size: 100% 2px; }
+.card-desc { color: var(--mute); font-size: 15px; line-height: 1.55; }
 
 /* Services (inverted band) */
 .band-ink { background: var(--ink); color: var(--bg); }
@@ -214,11 +219,6 @@ p { margin: 0; }
 
 /* Wireframe annotations */
 .anno { font-size: 13px; color: var(--mute); }
-.measure { display: flex; align-items: center; gap: 10px; font: 500 12px var(--text); color: var(--mute); letter-spacing: 0; text-transform: none; }
-.measure i { flex: 1; height: 1px; background: currentColor; position: relative; transform-origin: center; animation: grow 1.2s var(--ease) .9s both; }
-.measure i::before { content: ""; position: absolute; top: -5px; width: 1px; height: 11px; background: currentColor; }
-.measure i:first-child::before { left: 0; } .measure i:last-child::before { right: 0; }
-.measure b { font-weight: 500; animation: fade 1s 1.2s both; }
 @keyframes grow { from { transform: scaleX(0); } }
 .crosshair { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .3s; --x: -100px; --y: -100px; }
 .crosshair::before, .crosshair::after { content: ""; position: absolute; background: rgba(10,10,10,.12); }
@@ -238,13 +238,13 @@ p { margin: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .wf-ui { clip-path: none; } .wf-bar { transform: none; } .wf-line, .wf-ring { stroke-dashoffset: 0; }
   .statement span { opacity: 1; }
-  .hero h1, .wordmark .ch { transform: none; opacity: 1; }
+  .hero h1 { transform: none; opacity: 1; }
   .crosshair { display: none; }
   .js .card .slot-art svg *, .js .card .sketch i { stroke-dashoffset: 0; transform: none; }
 }
 
 @media (max-width: 600px) {
-  .wordmark { font-size: 21vw; }
+  .tagline { font-size: 11vw; }
   .hero { min-height: 0; }
   .hero-in { justify-content: flex-start; gap: 48px; padding-top: 88px; }
 }

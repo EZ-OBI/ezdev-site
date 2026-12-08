@@ -10,7 +10,7 @@ Single-page site in plain HTML, CSS and JavaScript. No build step, no dependenci
 
 ## Before launch
 1. Replace `https://ezdev.example.com` with your domain in `index.html`, `robots.txt` and `sitemap.xml`.
-2. Replace `hello@ezdev.example.com` with your email (contact links, footer and the form's `data-email`).
+2. Contact email is set to `ezinwaobiezinwa@gmail.com` (contact links, footer and the form's `data-email`).
 3. Add LinkedIn / X links to the JSON-LD `sameAs` list and the contact list if you want them.
 4. Update `<lastmod>` in `sitemap.xml` whenever you change the page.
 
