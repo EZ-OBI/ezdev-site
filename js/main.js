@@ -30,6 +30,11 @@
   const progressEls = [...document.querySelectorAll("[data-progress]")];
   const outEls = [...document.querySelectorAll("[data-scrollout]")];
   let drift = 0, last = performance.now();
+  // Floating work tiles: each drifts by its --depth with scroll and (on mouse devices) the pointer
+  const floatGrid = document.querySelector(".float-grid");
+  const floats = [...document.querySelectorAll(".float")];
+  let tmx = 0, tmy = 0, pmx = 0, pmy = 0;
+  if (fine) addEventListener("pointermove", (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
   const onScroll = () => {
     const vh = innerHeight;
     root.classList.toggle("scrolled", scrollY > 24);
@@ -40,6 +45,19 @@
     for (const el of outEls) {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--o", Math.min(1, Math.max(0, -r.top / r.height)).toFixed(3));
+    }
+    if (!reduce && floatGrid) {
+      const g = floatGrid.getBoundingClientRect();
+      if (g.bottom > -200 && g.top < vh + 200) {
+        pmx += (tmx - pmx) * 0.06; pmy += (tmy - pmy) * 0.06;
+        for (const f of floats) {
+          const d = +f.style.getPropertyValue("--depth") || 1;
+          const mid = g.top + f.offsetTop + f.offsetHeight / 2 - vh / 2;
+          const k = Math.min(1, innerWidth / 1200), lim = 70 * k;
+          const y = Math.max(-lim, Math.min(lim, mid * -0.07 * d * k)) + pmy * d * 12;
+          f.style.transform = `translate3d(${(pmx * d * 16).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        }
+      }
     }
     if (!reduce) for (const t of tickers) {
       const third = t.scrollWidth / 3;
@@ -157,32 +175,6 @@
     const canvasRO = new ResizeObserver(resize);
     canvasRO.observe(c);
     if (!reduce) requestAnimationFrame(loop);
-  }
-
-  // Work filter (cards stay in the HTML for search engines; filtering only hides them)
-  const filterBtns = [...document.querySelectorAll("[data-filter]")];
-  const items = [...document.querySelectorAll(".grid > li")];
-  filterBtns.forEach((b) => b.addEventListener("click", () => {
-    const apply = () => {
-      filterBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      items.forEach((li) => (li.hidden = b.dataset.filter !== "all" && li.dataset.kind !== b.dataset.filter));
-    };
-    if (document.startViewTransition && !reduce) {
-      items.forEach((li, i) => (li.style.viewTransitionName = `slot-${i}`));
-      document.startViewTransition(apply);
-    } else apply();
-  }));
-
-  // Narrow screens: show the swipe arrows only while more cards sit off to the right
-  const grid = document.querySelector(".grid");
-  const work = document.getElementById("work");
-  if (grid && work) {
-    const check = () => work.classList.toggle("more-right", grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 8);
-    grid.addEventListener("scroll", check, { passive: true });
-    new ResizeObserver(check).observe(grid);
-    // Filtering hides cards (possibly inside a view transition), so re-check whenever one is shown or hidden
-    new MutationObserver(() => { grid.scrollLeft = 0; check(); }).observe(grid, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
-    check();
   }
 
   // Contact form: composes an email in the visitor's mail app (no server needed)

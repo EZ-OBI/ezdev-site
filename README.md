@@ -5,19 +5,20 @@ Single-page site in plain HTML, CSS and JavaScript. No build step, no dependenci
 ## Files
 - `index.html` – the whole page, meta tags, Open Graph and JSON-LD structured data
 - `css/styles.css` – all styles and animations
-- `js/main.js` – scroll reveals, scroll-linked ticker and statement, dot-grid canvas, card tilt, filters, contact form
+- `js/main.js` – scroll reveals, scroll-linked ticker and statement, dot-grid canvas, floating work tiles, contact form
 - `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `og-image.png` (1200×630 social preview)
 
 ## Before launch
 1. Replace `https://ezdev.example.com` with your domain in `index.html`, `robots.txt` and `sitemap.xml`.
-2. Contact email is set to `ezinwaobiezinwa@gmail.com` (contact links, footer and the form's `data-email`).
-3. Add LinkedIn / X links to the JSON-LD `sameAs` list and the contact list if you want them.
+2. Contact email is set to `ez.dev.xy@gmail.com` (contact links, footer and the form's `data-email`).
+3. Social links (pinned corners and JSON-LD `sameAs`): LinkedIn bottom left, X @EZdevxy bottom middle, Instagram heis.eziii bottom right.
 4. Update `<lastmod>` in `sitemap.xml` whenever you change the page.
 
 ## Adding real projects
-Each project slot in `#work` is drawn as a wireframe. For a real one: swap the `.slot-art` SVG
-for `<img src="images/name.webp" alt="What the screenshot shows" width="800" height="520" loading="lazy">`,
-fill in the title and description, set `data-kind` (prototype / wireframe / client), and update the filter counts.
+Selected work is a set of floating tiles (`.float-grid` in `#work`). To add one, copy the first `<li class="float">`
+(Okohia Progressive Union), swap the image (`images/name.webp`, 800×520), link, alt text and caption.
+Each tile's `style` sets its place: `--c` grid column start (of 12), `--s` span, `--t` top offset, `--depth` drift strength.
+Replace a "Coming soon" wireframe tile rather than adding, to keep the scatter balanced.
 
 ## Run locally
 Open `index.html`, or serve the folder: `npx serve .`
