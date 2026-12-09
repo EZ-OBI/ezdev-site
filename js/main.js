@@ -173,6 +173,18 @@
     } else apply();
   }));
 
+  // Narrow screens: show the swipe arrows only while more cards sit off to the right
+  const grid = document.querySelector(".grid");
+  const work = document.getElementById("work");
+  if (grid && work) {
+    const check = () => work.classList.toggle("more-right", grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 8);
+    grid.addEventListener("scroll", check, { passive: true });
+    new ResizeObserver(check).observe(grid);
+    // Filtering hides cards (possibly inside a view transition), so re-check whenever one is shown or hidden
+    new MutationObserver(() => { grid.scrollLeft = 0; check(); }).observe(grid, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    check();
+  }
+
   // Contact form: composes an email in the visitor's mail app (no server needed)
   const form = document.querySelector(".form");
   if (form) form.addEventListener("submit", (e) => {
