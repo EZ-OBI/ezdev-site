@@ -5,7 +5,7 @@ Single-page site in plain HTML, CSS and JavaScript. No build step, no dependenci
 ## Files
 - `index.html` – the whole page, meta tags, Open Graph and JSON-LD structured data
 - `css/styles.css` – all styles and animations
-- `js/main.js` – scroll reveals, scroll-linked ticker and statement, dot-grid canvas, floating work tiles, contact form
+- `js/main.js` – scroll reveals, scroll-linked ticker and statement, dot-grid canvas, timed work slider, contact form
 - `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `og-image.png` (1200×630 social preview)
 
 ## Before launch
@@ -15,10 +15,9 @@ Single-page site in plain HTML, CSS and JavaScript. No build step, no dependenci
 4. Update `<lastmod>` in `sitemap.xml` whenever you change the page.
 
 ## Adding real projects
-Selected work is a set of floating tiles (`.float-grid` in `#work`). To add one, copy the first `<li class="float">`
-(Okohia Progressive Union), swap the image (`images/name.webp`, 800×520), link, alt text and caption.
-Each tile's `style` sets its place: `--c` grid column start (of 12), `--s` span, `--t` top offset, `--depth` drift strength.
-Replace a "Coming soon" wireframe tile rather than adding, to keep the scatter balanced.
+Selected work is a sliding row (`.slide-track` in `#work`) that advances every 3 seconds and pauses while hovered.
+To add a project, copy the first `<li class="slide">` (Okohia Progressive Union) and swap the image
+(`images/name.webp`, 800×520), alt text and caption, or replace one of the "Coming soon" wireframe slides.
 
 ## Run locally
 Open `index.html`, or serve the folder: `npx serve .`

@@ -88,23 +88,18 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="crosshair" aria-hidden="true"><span></span></div>
 
-  <!-- Screen-edge frame (fixed): logo, menu and email on top; LinkedIn, X and Instagram along the bottom -->
+  <!-- Screen-edge frame, fixed while scrolling (after anthonydesigner.com):
+       top: EZ.dev · tagline · CONTACT (email); bottom: LinkedIn · Twitter/X · Instagram -->
   <header class="nav">
-    <a href="#top" class="logo" aria-label="EZ.dev, back to top">EZ<span>.dev</span></a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#process">Process</a></li>
-      </ul>
+    <a class="logo edge-tl" href="#top" aria-label="EZ.dev, back to top">EZ<span>.dev</span></a>
+    <p class="edge-tc">Websites x Web apps</p>
+    <a class="edge-tr nav-contact" href="mailto:ez.dev.xy@gmail.com" aria-label="Contact: email ez.dev.xy@gmail.com"><span class="nc-label">Contact</span><span class="nc-mail" aria-hidden="true">ez.dev.xy@gmail.com</span></a>
+    <nav class="social" aria-label="Social">
+      <a class="edge-bl" href="https://www.linkedin.com/in/ezinwa-ezinwa-obi-02a4a9431/" rel="me noopener" target="_blank">LinkedIn</a>
+      <a class="edge-bc" href="https://x.com/EZdevxy" rel="me noopener" target="_blank">Twitter/X</a>
+      <a class="edge-br" href="https://www.instagram.com/heis.eziii/" rel="me noopener" target="_blank">Instagram</a>
     </nav>
-    <a class="nav-contact" href="mailto:ez.dev.xy@gmail.com" aria-label="Contact: email ez.dev.xy@gmail.com"><span class="nc-label">Contact</span><span class="nc-mail" aria-hidden="true">ez.dev.xy@gmail.com</span></a>
   </header>
-  <nav class="corner-social" aria-label="Social">
-    <a href="https://www.linkedin.com/in/ezinwa-ezinwa-obi-02a4a9431/" rel="me noopener" target="_blank">LinkedIn</a>
-    <a href="https://x.com/EZdevxy" rel="me noopener" target="_blank">Twitter/X</a>
-    <a href="https://www.instagram.com/heis.eziii/" rel="me noopener" target="_blank">Instagram</a>
-  </nav>
 
   <main id="main">
     <section id="top" class="hero" aria-labelledby="hero-title" data-scrollout>
@@ -213,34 +208,41 @@
     <section id="work" class="band work" aria-labelledby="work-title">
       <div class="wrap">
         <h2 id="work-title" class="work-title" data-reveal>Selected work</h2>
-        <!-- Floating tiles. To add a project: copy the first <li>, swap the image, link and caption.
-             --c / --s = grid column start / span, --t = top offset, --depth = how much it drifts with scroll and mouse. -->
-        <ul class="float-grid">
-          <li class="float" style="--c:1;--s:5;--t:0px;--depth:.6"><a class="tile card" href="https://ez-obi.github.io/website-wireframe/" target="_blank" rel="noopener" data-reveal>
-            <span class="tile-art"><img src="images/okohia-progressive-union.webp" alt="Okohia Progressive Union website home page" width="800" height="520" loading="lazy" decoding="async"><span class="tile-hover" aria-hidden="true">View live ↗</span></span>
+      </div>
+      <!-- Sliding view: advances every 3 s, pauses while hovered or focused. To add a project, copy the first <li>
+           and swap the image and caption; replace a "Coming soon" slide rather than adding, if you like. -->
+      <div class="slider" data-slider>
+        <ul class="slide-track" aria-label="Selected work" tabindex="0">
+          <li class="slide"><div class="tile card" data-reveal>
+            <span class="tile-art"><img src="images/okohia-progressive-union.webp" alt="Okohia Progressive Union website home page" width="800" height="520" loading="lazy" decoding="async"></span>
             <span class="tile-cap"><b>Okohia Progressive Union</b><i>Client website</i></span>
-          </a></li>
-          <li class="float" style="--c:9;--s:3;--t:160px;--depth:1.2"><div class="tile card is-wire" data-reveal style="--d:120ms">
+          </div></li>
+          <li class="slide"><div class="tile card is-wire" data-reveal style="--d:120ms">
             <span class="tile-art"><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg></span>
             <span class="tile-cap"><b>Coming soon</b><i>Prototype</i></span>
           </div></li>
-          <li class="float" style="--c:4;--s:3;--t:20px;--depth:1.5"><div class="tile card is-wire" data-reveal>
+          <li class="slide"><div class="tile card is-wire" data-reveal style="--d:240ms">
             <span class="tile-art"><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg></span>
             <span class="tile-cap"><b>Coming soon</b><i>Wireframe</i></span>
           </div></li>
-          <li class="float" style="--c:8;--s:4;--t:-40px;--depth:.8"><div class="tile card is-wire" data-reveal style="--d:120ms">
+          <li class="slide"><div class="tile card is-wire" data-reveal>
             <span class="tile-art"><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg></span>
             <span class="tile-cap"><b>Coming soon</b><i>Web app</i></span>
           </div></li>
-          <li class="float" style="--c:1;--s:3;--t:0px;--depth:1"><div class="tile card is-wire" data-reveal>
+          <li class="slide"><div class="tile card is-wire" data-reveal>
             <span class="tile-art"><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg></span>
             <span class="tile-cap"><b>Coming soon</b><i>Client website</i></span>
           </div></li>
-          <li class="float" style="--c:6;--s:3;--t:120px;--depth:1.4"><div class="tile card is-wire" data-reveal style="--d:120ms">
+          <li class="slide"><div class="tile card is-wire" data-reveal>
             <span class="tile-art"><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="398" height="258" pathLength="1"/><path d="M1 1L399 259M399 1L1 259" pathLength="1"/></svg></span>
             <span class="tile-cap"><b>Coming soon</b><i>Prototype</i></span>
           </div></li>
         </ul>
+        <div class="wrap slider-ui">
+          <span class="slider-bar" aria-hidden="true"><i></i></span>
+          <button type="button" class="slider-btn" data-dir="-1" aria-label="Previous project">←</button>
+          <button type="button" class="slider-btn" data-dir="1" aria-label="Next project">→</button>
+        </div>
       </div>
     </section>
 

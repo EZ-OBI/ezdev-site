@@ -30,11 +30,6 @@
   const progressEls = [...document.querySelectorAll("[data-progress]")];
   const outEls = [...document.querySelectorAll("[data-scrollout]")];
   let drift = 0, last = performance.now();
-  // Floating work tiles: each drifts by its --depth with scroll and (on mouse devices) the pointer
-  const floatGrid = document.querySelector(".float-grid");
-  const floats = [...document.querySelectorAll(".float")];
-  let tmx = 0, tmy = 0, pmx = 0, pmy = 0;
-  if (fine) addEventListener("pointermove", (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
   const onScroll = () => {
     const vh = innerHeight;
     root.classList.toggle("scrolled", scrollY > 24);
@@ -45,19 +40,6 @@
     for (const el of outEls) {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--o", Math.min(1, Math.max(0, -r.top / r.height)).toFixed(3));
-    }
-    if (!reduce && floatGrid) {
-      const g = floatGrid.getBoundingClientRect();
-      if (g.bottom > -200 && g.top < vh + 200) {
-        pmx += (tmx - pmx) * 0.06; pmy += (tmy - pmy) * 0.06;
-        for (const f of floats) {
-          const d = +f.style.getPropertyValue("--depth") || 1;
-          const mid = g.top + f.offsetTop + f.offsetHeight / 2 - vh / 2;
-          const k = Math.min(1, innerWidth / 1200), lim = 70 * k;
-          const y = Math.max(-lim, Math.min(lim, mid * -0.07 * d * k)) + pmy * d * 12;
-          f.style.transform = `translate3d(${(pmx * d * 16).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-        }
-      }
     }
     if (!reduce) for (const t of tickers) {
       const third = t.scrollWidth / 3;
@@ -176,6 +158,58 @@
     canvasRO.observe(c);
     if (!reduce) requestAnimationFrame(loop);
   }
+
+  // Work slider: advances one tile every 3 s and loops; pauses while hovered, focused, off screen or in a hidden tab.
+  // Swipe on touch, drag with a mouse, arrow buttons, or arrow keys when focused. Off for reduced motion.
+  document.querySelectorAll("[data-slider]").forEach((slider) => {
+    const track = slider.querySelector(".slide-track");
+    const bar = slider.querySelector(".slider-bar");
+    const DELAY = 3000;
+    const step = () => { const s = track.querySelector(".slide"); return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const go = (dir) => {
+      if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: reduce ? "auto" : "smooth" });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: reduce ? "auto" : "smooth" });
+      else track.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" });
+    };
+    let elapsed = 0, prev = 0, hovering = false, focused = false, visible = false, dragging = false;
+    const restart = () => { elapsed = 0; };
+    slider.querySelectorAll(".slider-btn").forEach((b) => b.addEventListener("click", () => { go(+b.dataset.dir); restart(); }));
+    track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); restart(); } });
+    slider.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
+    slider.addEventListener("pointerleave", () => { hovering = false; restart(); });
+    slider.addEventListener("focusin", (e) => { focused = e.target.matches(":focus-visible"); });
+    slider.addEventListener("focusout", () => { focused = false; });
+    track.addEventListener("touchstart", restart, { passive: true });
+    track.addEventListener("wheel", restart, { passive: true });
+    // Mouse drag
+    let sx = 0, sl = 0, moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; track.classList.add("dragging"); }
+      track.scrollLeft = sl - dx;
+    });
+    const endDrag = () => {
+      if (!dragging) return; dragging = false; track.classList.remove("dragging"); restart();
+      if (moved) { const i = Math.round(track.scrollLeft / step()); track.scrollTo({ left: i * step(), behavior: "smooth" }); }
+    };
+    track.addEventListener("pointerup", endDrag); track.addEventListener("pointercancel", endDrag);
+    track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    new IntersectionObserver(([en]) => (visible = en.isIntersecting), { threshold: 0.2 }).observe(track);
+    if (reduce) { if (bar) bar.hidden = true; return; }
+    const tick = (now) => {
+      const dt = prev ? Math.min(now - prev, 100) : 0; prev = now;
+      if (visible && !hovering && !focused && !dragging && !document.hidden) elapsed += dt;
+      if (elapsed >= DELAY) { go(1); elapsed = 0; }
+      if (bar) bar.style.setProperty("--t", (elapsed / DELAY).toFixed(3));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
 
   // Contact form: composes an email in the visitor's mail app (no server needed)
   const form = document.querySelector(".form");
