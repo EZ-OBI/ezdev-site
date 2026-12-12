@@ -1,26 +1,40 @@
 # EZ.dev website
 
-Single-page site in plain HTML, CSS and JavaScript. No build step, no dependencies.
+Dark, bold multi-page site in plain HTML, CSS and JavaScript. No build step, no dependencies.
 
-## Files
-- `index.html` – the whole page, meta tags, Open Graph and JSON-LD structured data
-- `css/styles.css` – all styles and animations
-- `js/main.js` – scroll reveals, scroll-linked ticker and statement, dot-grid canvas, timed work slider, contact form
-- `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `og-image.png` (1200×630 social preview)
+## Pages
+- `index.html` – main page: "Your brand, built for the web.", one line of text, big links to the other pages
+- `web-design.html` – "Market your business smart / Websites that win customers", services, call to action
+- `work.html` – selected work (Okohia Progressive Union plus "Coming soon" slots)
+- `contact.html` – enquiry form (opens the visitor's email app, addressed to ez.dev.xy@gmail.com), email and socials
+
+## Shared files
+- `css/site.css` – all styles: colours (lime accent `--accent`), nav bar, headings, pages, footer
+- `js/site.js` – scroll reveals, footer year, contact form
+- `robots.txt`, `sitemap.xml` (all four pages), `site.webmanifest`, `favicon.svg`, `og-image.png`
 
 ## Before launch
-1. Replace `https://ezdev.example.com` with your domain in `index.html`, `robots.txt` and `sitemap.xml`.
-2. Contact email is set to `ez.dev.xy@gmail.com` (contact links, footer and the form's `data-email`).
-3. Social links (pinned corners and JSON-LD `sameAs`): LinkedIn bottom left, X @EZdevxy bottom middle, Instagram heis.eziii bottom right.
-4. Update `<lastmod>` in `sitemap.xml` whenever you change the page.
+1. Replace `https://ezdev.example.com` with your domain in every page, `robots.txt` and `sitemap.xml`.
+2. Update `<lastmod>` in `sitemap.xml` whenever you change a page.
 
-## Adding real projects
-Selected work is a sliding row (`.slide-track` in `#work`) that advances every 3 seconds and pauses while hovered.
-To add a project, copy the first `<li class="slide">` (Okohia Progressive Union) and swap the image
-(`images/name.webp`, 800×520), alt text and caption, or replace one of the "Coming soon" wireframe slides.
+## Adding a project
+Selected work appears on `index.html` and `work.html` as a numbered list of websites
+(`<ol class="sites">`). To add one, copy a `<li class="site">` and change:
+- the link (`href`), which goes to the live site in a new tab
+- the number (`site-num`), name, type and address-bar text
+- the picture: a full-page screenshot taken at 1440px wide and saved as
+  `images/sites/name.webp`, about 1000px wide. Set `width` and `height` to its real size.
+
+Pointing at a preview scrolls it down the whole page. On phones, it scrolls by itself when it
+comes into view. Each preview takes 7 seconds to reach the bottom; to change that for one site, add
+`style="--dur:10s"` to its `<li>`. You can also replace one of the "Coming soon" items in `work.html`.
+
+## Web design page pictures
+Under "What I build", the computer shows `images/sites/temi-ojo-portfolio.webp` and the phone shows
+`images/sites/okohia-progressive-union-phone.webp` (a 390px-wide capture, saved 400px wide). To show another
+site, swap the `src`, `width` and `height` in `web-design.html`. The wireframe animation is drawn in code
+(SVG + CSS, the `.wf` styles), and so is the web app dashboard (the `.dash` / `db-` styles). On devices set to
+reduce motion, both show their finished state, still.
 
 ## Run locally
 Open `index.html`, or serve the folder: `npx serve .`
-
-## Deploy
-Any static host: Netlify, Vercel, GitHub Pages or Cloudflare Pages. Then submit the sitemap in Google Search Console.

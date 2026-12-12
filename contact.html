@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Start a project with EZ.dev</title>
+  <meta name="description" content="Start a project with EZ.dev: tell me about your business and what you need, and I'll reply with questions, a rough plan and a quote.">
+  <meta name="author" content="Ezinwa">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0a0a">
+  <!-- Replace https://ezdev.example.com everywhere with your real domain before launch -->
+  <link rel="canonical" href="https://ezdev.example.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EZ.dev">
+  <meta property="og:url" content="https://ezdev.example.com/contact.html">
+  <meta property="og:title" content="Contact | Start a project with EZ.dev">
+  <meta property="og:description" content="Start a project with EZ.dev: tell me about your business and what you need, and I'll reply with questions, a rough plan and a quote.">
+  <meta property="og:image" content="https://ezdev.example.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@EZdevxy">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Nav bar: a solid bar across the top of every page, above the content; it stays put while scrolling -->
+  <header class="bar">
+    <a class="logo" href="index.html" aria-label="EZ.dev home">EZ<b>.</b>dev</a>
+    <nav aria-label="Main">
+      <ul class="menu">
+        <li><a href="web-design.html">Web design</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a class="cta" href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-page hero-short" aria-labelledby="page-title">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 id="page-title" class="hero-title page-title">
+          <span class="line"><span>Start a</span></span>
+          <span class="line"><span class="accent">project</span></span>
+        </h1>
+        <p class="hero-text">Tell me about your business and what you need. I'll reply with questions, a rough plan and a quote.</p>
+      </div>
+    </section>
+
+    <section class="band band-top0" aria-label="Contact form">
+      <div class="wrap contact">
+        <!-- The form opens the visitor's email app with everything filled in, addressed to ez.dev.xy@gmail.com (no server needed) -->
+        <form class="form" data-email="ez.dev.xy@gmail.com" novalidate data-reveal>
+          <label class="full">Your name<input name="name" required autocomplete="name"></label>
+          <label>What do you need?
+            <select name="type"><option>Web design</option><option>A prototype or wireframes</option><option>A fullstack web app</option><option>Something else</option></select>
+          </label>
+          <label>Rough budget
+            <select name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000+</option></select>
+          </label>
+          <label class="full">Tell me about the project<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+          <p class="form-note" role="status"></p>
+        </form>
+        <aside class="contact-side" data-reveal style="--d:120ms">
+          <h2>Or reach me directly</h2>
+          <a class="contact-mail" href="mailto:ez.dev.xy@gmail.com">ez.dev.xy@gmail.com</a>
+          <ul class="contact-social">
+            <li><a href="https://www.linkedin.com/in/ezinwa-ezinwa-obi-02a4a9431/" rel="me noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://x.com/EZdevxy" rel="me noopener" target="_blank">Twitter/X <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.instagram.com/heis.eziii/" rel="me noopener" target="_blank">Instagram <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.snapchat.com/add/heisezii" rel="me noopener" target="_blank">Snapchat <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="foot-mail" href="mailto:ez.dev.xy@gmail.com">ez.dev.xy@gmail.com</a>
+      <ul class="foot-social">
+        <li><a href="https://www.linkedin.com/in/ezinwa-ezinwa-obi-02a4a9431/" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://x.com/EZdevxy" rel="me noopener" target="_blank">Twitter/X</a></li>
+        <li><a href="https://www.instagram.com/heis.eziii/" rel="me noopener" target="_blank">Instagram</a></li>
+        <li><a href="https://www.snapchat.com/add/heisezii" rel="me noopener" target="_blank">Snapchat</a></li>
+      </ul>
+      <p class="foot-copy">© <span data-year>2026</span> EZ.dev</p>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
