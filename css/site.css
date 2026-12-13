@@ -65,6 +65,8 @@ body::after {
 /* ---------- Hero (each page's big opening heading) ---------- */
 .hero { position: relative; min-height: calc(100svh - var(--bar-h)); display: flex; align-items: flex-end; padding-block: clamp(48px, 8vw, 110px); overflow: hidden; }
 .hero-page { min-height: calc(82svh - var(--bar-h)); }
+/* main page: no empty space above the headline, it starts just under the nav bar */
+.hero-home { min-height: 0; padding-top: clamp(32px, 4.5vw, 72px); }
 .hero-short { min-height: 0; padding-top: clamp(80px, 12vw, 180px); padding-bottom: clamp(32px, 5vw, 64px); }
 .hero .wrap { position: relative; width: 100%; }
 .hero-title { font-size: clamp(50px, min(11.2vw, 15.5svh), 230px); font-weight: 900; line-height: .86; letter-spacing: -0.05em; }
@@ -128,7 +130,7 @@ body::after {
 .band-tight { padding-block: clamp(56px, 7vw, 100px); }
 .band-top0 { border-top: 0; padding-top: 0; }
 .band-title { font-size: clamp(30px, 4.4vw, 72px); margin-bottom: clamp(32px, 4vw, 60px); }
-/* a section title that links to its page (main page: Selected work -> work.html) */
+/* a section title that links to its page (brand page: Brands I've put online -> work.html) */
 .title-link { color: inherit; text-decoration: none; display: inline-flex; align-items: baseline; gap: .25em; transition: color .25s; }
 .title-link:hover, .title-link:focus-visible { color: var(--accent); }
 
