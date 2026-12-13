@@ -105,56 +105,133 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
-        <h1 id="hero-title" class="hero-title">
-          <span class="line"><span>Your brand,</span></span>
-          <span class="line"><span>built for</span></span>
-          <span class="line"><span class="accent">the web.</span></span>
+        <!-- The headline changes every few seconds (site.js). The first phrase is the real heading;
+             the others are extra, hidden from screen readers. To change a phrase, edit its lines below. -->
+        <h1 id="hero-title" class="hero-title says" data-says>
+          <span class="say on">
+            <span class="line"><span><a class="hero-link" href="brand.html">Your brand</a>,</span></span>
+            <span class="line"><span>built for</span></span>
+            <span class="line"><span class="accent">the web.</span></span>
+          </span>
+          <span class="say" aria-hidden="true">
+            <span class="line"><span>Personalised</span></span>
+            <span class="line"><span>designs</span></span>
+            <span class="line"><span><span class="accent">for you.</span></span></span>
+          </span>
+          <span class="say" aria-hidden="true">
+            <span class="line"><span>Custom</span></span>
+            <span class="line"><span>domains</span></span>
+            <span class="line"><span><span class="accent">that attract.</span></span></span>
+          </span>
+          <span class="say" aria-hidden="true">
+            <span class="line"><span>Designs,</span></span>
+            <span class="line"><span>development,</span></span>
+            <span class="line"><span><span class="accent">support.</span></span></span>
+          </span>
+          <span class="say" aria-hidden="true">
+            <span class="line"><span>Why do</span></span>
+            <span class="line"><span><span class="accent">the work?</span></span></span>
+          </span>
+          <span class="say" aria-hidden="true">
+            <span class="line"><span>Made by</span></span>
+            <span class="line"><span>hand, not</span></span>
+            <span class="line"><span><span class="accent">by AI.</span></span></span>
+          </span>
         </h1>
-        <p class="hero-text">Websites and web apps that make your business look sharp, load fast and win customers.</p>
+        <p class="hero-text"><a class="tl" href="web-design.html#web">Websites</a> and <a class="tl" href="web-design.html#apps">web apps</a> that make your business look sharp, load fast and <a class="tl" href="contact.html">win customers</a>.</p>
       </div>
     </section>
 
     <section class="band work-band" aria-labelledby="work-title">
       <div class="wrap">
-        <h2 id="work-title" class="band-title" data-reveal><a class="title-link" href="work.html">Selected work <span class="arrow" aria-hidden="true">↗</span></a></h2>
+        <h2 id="work-title" class="band-title" data-reveal><a class="title-link" href="work.html">Selected work</a></h2>
         <!-- Websites I've designed, in order. Pointing at a preview scrolls through the whole page;
              clicking opens the live site in a new tab. To add one: take a full-page screenshot at 1440px wide,
              save it as images/sites/name.webp (1000px wide), copy an <li class="site"> and update it. -->
         <ol class="sites">
           <li class="site" data-reveal style="--d:0ms">
-            <a class="site-link" href="https://ez-obi.github.io/temi-ojo-portfolio/" target="_blank" rel="noopener">
-              <span class="site-num" aria-hidden="true">01</span>
+            <a class="site-link" href="https://ez-obi.github.io/temi-ojo-portfolio/" target="_blank" rel="noopener" aria-label="Temi Ojo portfolio website (opens in a new tab)">
               <span class="site-frame">
                 <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><span>temi-ojo-portfolio</span></span>
                 <span class="site-screen"><img src="images/sites/temi-ojo-portfolio.webp" alt="Temi Ojo portfolio website, full home page" width="1000" height="1809" loading="lazy" decoding="async"></span>
               </span>
-              <span class="site-cap"><h3>Temi Ojo</h3><span class="site-kind">Portfolio website</span><span class="site-visit">Visit site <span aria-hidden="true">↗</span></span></span>
             </a>
           </li>
           <li class="site" data-reveal style="--d:120ms">
-            <a class="site-link" href="https://ez-obi.github.io/website-wireframe/" target="_blank" rel="noopener">
-              <span class="site-num" aria-hidden="true">02</span>
+            <a class="site-link" href="https://ez-obi.github.io/website-wireframe/" target="_blank" rel="noopener" aria-label="Okohia Progressive Union website (opens in a new tab)">
               <span class="site-frame">
                 <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><span>okohia-progressive-union</span></span>
                 <span class="site-screen"><img src="images/sites/okohia-progressive-union.webp" alt="Okohia Progressive Union website, full home page" width="1000" height="1678" loading="lazy" decoding="async"></span>
               </span>
-              <span class="site-cap"><h3>Okohia Progressive Union</h3><span class="site-kind">Client website</span><span class="site-visit">Visit site <span aria-hidden="true">↗</span></span></span>
             </a>
           </li>
         </ol>
       </div>
     </section>
 
+    <!-- Project quiz: three quick questions, then on to the contact form with the answers picked.
+         It's a normal form (it sends ?type=&when=&budget= to contact.html), so it works without JavaScript too;
+         site.js shows one question at a time. -->
+    <section class="band quiz-band" aria-labelledby="quiz-title">
+      <div class="wrap quiz-wrap">
+        <div class="quiz-intro" data-reveal>
+          <h2 id="quiz-title" class="band-title">Plan your <span class="accent">project</span></h2>
+          <p class="quiz-lede">Three quick taps and your enquiry is half written. Prefer to type? <a class="tl" href="contact.html">Go straight to the form</a>.</p>
+        </div>
+        <form class="quiz" action="contact.html" method="get" data-quiz data-reveal style="--d:120ms">
+          <div class="quiz-top" hidden>
+            <span class="quiz-count" aria-live="polite">Question <b data-quiz-num>1</b> of 3</span>
+            <span class="quiz-bar" aria-hidden="true"><i></i></span>
+            <button class="quiz-back" type="button" data-quiz-back>Back</button>
+          </div>
+          <fieldset class="quiz-step">
+            <legend>What do you need?</legend>
+            <div class="quiz-opts">
+              <label class="quiz-opt"><input type="radio" name="type" value="brand" required><span>A brand website</span></label>
+              <label class="quiz-opt"><input type="radio" name="type" value="web"><span>Web design</span></label>
+              <label class="quiz-opt"><input type="radio" name="type" value="prototype"><span>Prototype or wireframes</span></label>
+              <label class="quiz-opt"><input type="radio" name="type" value="app"><span>A fullstack web app</span></label>
+              <label class="quiz-opt"><input type="radio" name="type" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="quiz-step">
+            <legend>When do you need it?</legend>
+            <div class="quiz-opts">
+              <label class="quiz-opt"><input type="radio" name="when" value="asap" required><span>As soon as possible</span></label>
+              <label class="quiz-opt"><input type="radio" name="when" value="month"><span>Within a month</span></label>
+              <label class="quiz-opt"><input type="radio" name="when" value="later"><span>In 2 to 3 months</span></label>
+              <label class="quiz-opt"><input type="radio" name="when" value="open"><span>No fixed date</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="quiz-step">
+            <legend>Rough budget?</legend>
+            <div class="quiz-opts">
+              <label class="quiz-opt"><input type="radio" name="budget" value="small" required><span>Under $1,000</span></label>
+              <label class="quiz-opt"><input type="radio" name="budget" value="mid"><span>$1,000 to $5,000</span></label>
+              <label class="quiz-opt"><input type="radio" name="budget" value="large"><span>$5,000+</span></label>
+              <label class="quiz-opt"><input type="radio" name="budget" value="unsure"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <div class="quiz-done">
+            <p class="quiz-sum" data-quiz-sum hidden></p>
+            <button class="btn" type="submit">Continue to the contact form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <!-- Big heading links to the other pages -->
     <nav class="rows" aria-label="Explore">
-      <a class="row" href="web-design.html" data-reveal><h2>Web design</h2><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="row" href="contact.html" data-reveal><h2>Start a project</h2><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="web-design.html" data-reveal><h2>Web design</h2></a>
+      <a class="row" href="brand.html" data-reveal><h2>Brand websites</h2></a>
+      <a class="row row-small" href="contact.html" data-reveal><h2>Start a project</h2></a>
     </nav>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-in">
       <a class="foot-mail" href="mailto:ez.dev.xy@gmail.com">ez.dev.xy@gmail.com</a>
+      <ul class="foot-pages" aria-label="Pages"><li><a href="brand.html">Brand websites</a></li><li><a href="web-design.html">Web design</a></li><li><a href="work.html">Work</a></li><li><a href="contact.html">Contact</a></li></ul>
       <ul class="foot-social">
         <li><a href="https://www.linkedin.com/in/ezinwa-ezinwa-obi-02a4a9431/" rel="me noopener" target="_blank">LinkedIn</a></li>
         <li><a href="https://x.com/EZdevxy" rel="me noopener" target="_blank">Twitter/X</a></li>

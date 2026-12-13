@@ -84,49 +84,43 @@ body::after {
 
 /* ---------- Main page: big heading links to the other pages ---------- */
 .rows { border-top: 1px solid var(--line); }
+/* a smaller row (main page: Start a project) */
+.row.row-small { padding-block: clamp(16px, 2vw, 28px); }
+.row.row-small h2 { font-size: clamp(24px, 3.4vw, 54px); }
 .row {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px;
   padding: clamp(22px, 3.4vw, 48px) var(--pad);
   border-bottom: 1px solid var(--line); text-decoration: none; overflow: hidden; isolation: isolate;
 }
 .row h2 { font-size: clamp(38px, 7.4vw, 130px); transition: transform .5s var(--ease), color .3s; }
-.row .arrow { font: 800 clamp(32px, 5vw, 90px)/1 var(--display); transition: transform .5s var(--ease), color .3s; }
 .row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); }
 .row:hover::before, .row:focus-visible::before { transform: scaleY(1); }
 .row:hover, .row:focus-visible { color: var(--bg); }
 .row:hover h2 { transform: translateX(clamp(8px, 1.4vw, 24px)); }
-.row:hover .arrow { transform: rotate(45deg); }
 
-/* ---------- Selected work: websites in browser frames, numbered in order ----------
+/* ---------- Selected work: websites in browser frames, in order ----------
    Pointing at a preview scrolls it through the whole page; on touch screens previews scroll by
    themselves while on screen (script adds .play). Every preview links to the live site. */
 /* grid: 3 across on desktop, 2 on tablets, 1 on phones */
 .sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px); margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1080px) { .sites { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .sites { grid-template-columns: minmax(0, 1fr); } }
-.site-link { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "frame frame" "num cap"; gap: 16px 12px; text-decoration: none; color: inherit; }
-.site-num { grid-area: num; font: 800 clamp(20px, 1.8vw, 28px)/1 var(--display); font-stretch: 125%; color: var(--accent); letter-spacing: -0.04em; }
+.site-link { display: block; text-decoration: none; color: inherit; }
 .site-frame { grid-area: frame; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); transition: transform .5s var(--ease), border-color .3s, box-shadow .5s var(--ease); }
 .site-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #1b1b1b; border-bottom: 1px solid var(--line); }
 .site-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
 .site-bar i:first-child { background: var(--accent); }
 .site-bar span { margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: #262626; font: 500 11px/1 var(--text); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .site-screen { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; }
-.site-screen img { position: absolute; top: 0; left: 0; width: 100%; height: auto; transform: translateY(0); transition: transform 1.4s var(--ease); will-change: transform; }
+.site-screen img { position: absolute; top: 0; left: 0; width: 100%; height: auto; transform: translateY(0); transition: transform .8s var(--ease); will-change: transform; }
 .site-screen svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line); stroke-width: 1.5; }
 .site-screen svg * { vector-effect: non-scaling-stroke; }
-/* hover: glide down to the bottom of the page, slowly; leaving glides back up */
-.site-link:hover .site-screen img, .site-link:focus-visible .site-screen img { transform: translateY(calc(-100% + 100cqh)); transition: transform var(--dur, 7s) cubic-bezier(.45, 0, .55, 1); }
+/* hover: glide quickly down to the bottom of the page (2.6 s); leaving glides back up */
+.site-link:hover .site-screen img, .site-link:focus-visible .site-screen img { transform: translateY(calc(-100% + 100cqh)); transition: transform var(--dur, 2.6s) cubic-bezier(.6, 0, .3, 1); }
 .site-link:hover .site-frame, .site-link:focus-visible .site-frame { transform: translateY(-6px); border-color: rgba(212, 255, 58, .5); box-shadow: 0 40px 90px rgba(0, 0, 0, .7); }
 /* touch screens: scroll down and back up on a loop while the preview is on screen */
-.site.play .site-screen img { animation: peek calc(var(--dur, 7s) * 2.4) ease-in-out infinite; }
+.site.play .site-screen img { animation: peek calc(var(--dur, 2.6s) * 2.4) ease-in-out infinite; }
 @keyframes peek { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(calc(-100% + 100cqh)); } 100% { transform: translateY(0); } }
-.site-cap { grid-area: cap; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.site-cap h3 { font-size: clamp(18px, 1.5vw, 24px); }
-.site-kind { font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-.site-visit { margin-top: 2px; font: 700 14px/1 var(--text); color: var(--accent); }
-.site-link:hover .site-visit { text-decoration: underline; }
-.is-soon .site-cap h3 { color: var(--mute); }
 .is-soon .site-frame { box-shadow: none; }
 
 /* ---------- Bands (page sections) ---------- */
@@ -136,9 +130,7 @@ body::after {
 .band-title { font-size: clamp(30px, 4.4vw, 72px); margin-bottom: clamp(32px, 4vw, 60px); }
 /* a section title that links to its page (main page: Selected work -> work.html) */
 .title-link { color: inherit; text-decoration: none; display: inline-flex; align-items: baseline; gap: .25em; transition: color .25s; }
-.title-link .arrow { color: var(--accent); display: inline-block; transition: transform .4s var(--ease); }
 .title-link:hover, .title-link:focus-visible { color: var(--accent); }
-.title-link:hover .arrow, .title-link:focus-visible .arrow { transform: rotate(45deg); }
 
 /* Services: one row each, text on the left and a picture or animation on the right */
 .services { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: s; }
@@ -306,4 +298,117 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Text links: words inside sentences that lead to other pages ---------- */
+.tl { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(212, 255, 58, .55); text-decoration-thickness: .08em; text-underline-offset: .22em; transition: color .2s, text-decoration-color .2s; }
+.tl:hover, .tl:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+/* "Your brand" in the main headline: a link to the Brand websites page */
+.hero-link { color: inherit; text-decoration: none; transition: color .3s; }
+.hero-link:hover, .hero-link:focus-visible { color: var(--accent); }
+/* a short line of links under a service, and after a page's main content */
+.svc-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; font-size: 15px; }
+.next-links { margin-top: clamp(32px, 4vw, 56px); max-width: 52ch; font-size: clamp(16px, 1.4vw, 20px); color: var(--mute); }
+.contact-side .next-links { margin-top: 28px; font-size: 15px; }
+/* footer: every page, one click away */
+.foot-pages { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+.foot-pages a { color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; }
+.foot-pages a:hover, .foot-pages a[aria-current="page"] { color: var(--accent); }
+
+/* ---------- Brand websites page: what you get, four columns ---------- */
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.pillar { counter-increment: p; padding: 8px clamp(16px, 2vw, 32px); border-left: 1px solid var(--line); }
+.pillar:first-child { border-left: 0; padding-left: 0; }
+.pillar::before { content: "0" counter(p); display: block; font: 700 13px/1 var(--text); letter-spacing: .14em; color: var(--accent); }
+.pillar h3 { margin: 22px 0 12px; font-size: clamp(24px, 2.2vw, 34px); }
+.pillar p { margin: 0 0 16px; color: var(--mute); }
+.pillar .tl { font-size: 15px; }
+@media (max-width: 1080px) {
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
+  .pillar:nth-child(odd) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 620px) {
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+  .pillar { border-left: 0; padding-left: 0; }
+}
+
+/* ---------- Main headline: phrases take turns (site.js); each line slides up out of view, the next slides in ----------
+   The phrases sit on top of each other in one grid cell, so the heading keeps the height of the tallest.
+   Without JavaScript only the first phrase shows. */
+.says { display: grid; }
+.say { grid-area: 1 / 1; align-self: end; display: block; font-size: var(--fit, 1em); }
+.say:not(.on) { pointer-events: none; }
+.say .line > span { white-space: nowrap; }
+html:not(.js) .say + .say { display: none; }
+.js .say:not(.on) .line > span { animation: none; transform: translateY(105%); }
+.says.rolling .line > span { animation: none; transition: transform .95s var(--ease); }
+.says.rolling .say.on .line > span { transform: none; }
+.says.rolling .say.out .line > span { transform: translateY(-105%); }
+.says.rolling .line:nth-child(2) > span { transition-delay: .07s; }
+.says.rolling .line:nth-child(3) > span { transition-delay: .14s; }
+.says.rolling .say.reset .line > span { transition: none; }
+
+/* ---------- Custom cursor (mouse and trackpad only): a lime dot, and a ring that follows a little behind ----------
+   Over links the ring grows; over website previews it becomes a lime "Open" circle. */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor input, .has-cursor textarea { cursor: text !important; }
+.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; border-radius: 50%; translate: -50% -50%; opacity: 0; transition: opacity .3s; }
+.cursor-dot { width: 7px; height: 7px; background: var(--accent); }
+.cursor-ring { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid rgba(212, 255, 58, .55); color: var(--bg); font: 700 12px/1 var(--text); letter-spacing: .12em; text-transform: uppercase; transition: opacity .3s, width .45s var(--ease), height .45s var(--ease), background-color .3s, border-color .3s; }
+.cursor-ring span { opacity: 0; transition: opacity .2s; }
+.c-on .cursor-dot, .c-on .cursor-ring { opacity: 1; }
+.c-link .cursor-ring { width: 54px; height: 54px; background-color: rgba(212, 255, 58, .1); border-color: var(--accent); }
+.c-dark .cursor-dot { background: var(--bg); }
+.c-dark .cursor-ring { border-color: var(--bg); background-color: rgba(10, 10, 10, .08); }
+.c-view .cursor-ring { width: 84px; height: 84px; background-color: var(--accent); border-color: var(--accent); }
+.c-view .cursor-ring span { opacity: 1; }
+.c-view .cursor-dot, .c-text .cursor-dot, .c-text .cursor-ring { opacity: 0; }
+
+/* ---------- Magnetic buttons: they lean a few pixels towards the pointer (site.js sets "translate") ---------- */
+.magnet { transition: translate .45s var(--ease), transform .25s var(--ease), background-color .2s, color .2s, border-color .2s, box-shadow .3s; }
+.magnet.pulling { transition: translate .15s linear, transform .25s var(--ease), background-color .2s, color .2s, border-color .2s, box-shadow .3s; }
+
+/* ---------- Smooth page changes: the old page fades up and away, the new one rises in (browsers that support it) ---------- */
+@view-transition { navigation: auto; }
+.bar { view-transition-name: bar; }
+::view-transition-old(root) { animation: vt-out .3s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .55s cubic-bezier(.2, .7, .1, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* ---------- Main page: project quiz ---------- */
+.quiz-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+.quiz-intro .band-title { margin-bottom: clamp(18px, 2vw, 28px); }
+.quiz-lede { max-width: 34ch; color: var(--mute); font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; }
+.quiz { padding: clamp(24px, 3vw, 44px); border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); }
+.quiz-top { display: flex; align-items: center; gap: 16px; margin-bottom: clamp(24px, 2.6vw, 36px); font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.quiz-top[hidden] { display: none; }
+.quiz-count b { color: var(--ink); font-weight: 700; }
+.quiz-bar { flex: 1; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.quiz-bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--accent); transition: width .6s var(--ease); }
+.quiz-back { padding: 6px 0; border: 0; background: none; color: var(--mute); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: color .2s; }
+.quiz-back:hover, .quiz-back:focus-visible { color: var(--accent); }
+.quiz-back:disabled { visibility: hidden; }
+.quiz-step { min-width: 0; margin: 0; padding: 0; border: 0; }
+.quiz-step + .quiz-step { margin-top: 32px; }
+.js .quiz-step + .quiz-step { margin-top: 0; }
+.quiz-step[hidden], .quiz-done[hidden] { display: none; }
+.quiz-step.enter, .quiz-done.enter { animation: fade .55s var(--ease) both; }
+.quiz-step legend { margin-bottom: 20px; padding: 0; font: 800 clamp(24px, 2.4vw, 38px)/1 var(--display); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; }
+.quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-opt { position: relative; }
+.quiz-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; }
+.quiz-opt span { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
+.quiz-opt:hover span { border-color: var(--accent); color: var(--accent); }
+.quiz-opt input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.quiz-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.quiz-done { margin-top: 32px; }
+.js .quiz-done { margin-top: 0; }
+.quiz-sum { margin-bottom: 26px; font: 800 clamp(22px, 2.2vw, 34px)/1.15 var(--display); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; }
+.quiz-sum span { color: var(--accent); }
+@media (max-width: 860px) {
+  .quiz-wrap { grid-template-columns: minmax(0, 1fr); }
 }
